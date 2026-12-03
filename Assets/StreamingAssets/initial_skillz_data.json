@@ -45,13 +45,18 @@
     }
   ],
   "goals": [
-    {
-      "id": "goal_5k",
-      "name": "5km laufen",
-      "skillId": "skill_fitness",
-      "goal": "Unter 28 Minuten bleiben",
-      "time": "In 4 Wochen",
-      "difficulty": "Medium"
-    }
-  ]
+  {
+    "id": "goal_5k",
+    "name": "5km laufen",
+    "skillId": "skill_fitness",
+    "goal": "Unter 28 Minuten bleiben",
+    "time": "In 4 Wochen",
+    "difficulty": "Medium",
+    "targetValue": 5,
+    "currentValue": 0,
+    "unit": "km",
+    "isCompleted": false,
+    "xpReward": 100
+  }
+]
 }

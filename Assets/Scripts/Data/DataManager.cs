@@ -36,9 +36,14 @@ public class GoalData // Repräsentiert ein konkretes Ziel, das auf einen Skill 
     public string id;
     public string name;
     public string skillId;
-    public string goal;
-    public string time;
-    public string difficulty;
+    public string goal;        
+    public string time;        
+    public string difficulty;  
+    public float targetValue;  
+    public float currentValue; 
+    public string unit;        
+    public bool isCompleted;
+    public int xpReward;
 }
 
 [Serializable]
