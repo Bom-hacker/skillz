@@ -47,11 +47,21 @@ public class GoalData // Repräsentiert ein konkretes Ziel, das auf einen Skill 
 }
 
 [Serializable]
+public class JournalEntryData
+{
+    public string id;
+    public string date;
+    public string title;
+    public string content;
+}
+
+[Serializable]
 public class SkillzSaveData // Root Container für gesamte JSON. Bündelt alle Listen in einem Objekt
 {
     public List<SkillNodeData> skills = new List<SkillNodeData>();
     public List<RoutineData> routines = new List<RoutineData>();
     public List<GoalData> goals = new List<GoalData>();
+    public List<JournalEntryData> journalEntries = new List<JournalEntryData>();
 }
 
 
