@@ -14,6 +14,9 @@ namespace DefaultNamespace.Screens
         [Header("Listen-Darstellung")] 
         public Transform listContainer;
         public JournalItemUI itemPrefab;
+
+        [Header("Detail-Ansicht")] 
+        public JournalDetailPopUpController detailPopUp;
         
         private readonly List<GameObject> spawnedItems = new List<GameObject>();
 
@@ -66,7 +69,7 @@ namespace DefaultNamespace.Screens
             foreach (var entry in entries)
             {
                 JournalItemUI itemInstance = Instantiate(itemPrefab, listContainer);
-                itemInstance.Setup(entry);
+                itemInstance.Setup(entry, detailPopUp.OpenEntry);
                 spawnedItems.Add(itemInstance.gameObject);
             }
         }
