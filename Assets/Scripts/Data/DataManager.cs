@@ -20,10 +20,31 @@ public class SkillNodeData // Repräsentiert einen einzelnen Knoten im Tree
 }
 
 [Serializable]
-public class RoutineData // Repräsentiert eine Routine, die XP liefert
+public class RoutineTaskData // Eine Aufgabe innerhalb einer Routine
+{
+    public string id;
+    public string skillId;
+    public string type;          // "Check", "Counter" oder "Timer"
+    public float target;         // Check: 1, Counter: Anzahl, Timer: Minuten
+    public float progress;       // Check/Counter: Stand, Timer: abgelaufene Minuten
+    public string timerStartUtc; // gesetzt, solange der Timer läuft
+    public int xp;               // XP für den Skill, wenn die ganze Routine geschafft ist
+}
+
+[Serializable]
+public class RoutineData // Eine Routine mit mehreren Aufgaben
 {
     public string id;
     public string name;
+    public string repeat;        // "Daily", "Weekly" oder "Monthly"
+    public int weekday;          // bei Weekly: 0 = Sonntag ... 6 = Samstag
+    public int dayOfMonth;       // bei Monthly: 1-31
+    public bool isActive = true;
+    public string periodKey;     // Datum des letzten Durchlaufs (yyyy-MM-dd)
+    public bool rewardGiven;     // XP für den aktuellen Durchlauf schon vergeben
+    public List<RoutineTaskData> tasks = new List<RoutineTaskData>();
+
+    // Alte Felder der ersten Version, werden nicht mehr benutzt
     public string skillId;
     public string requirements;
     public string type;
