@@ -95,7 +95,7 @@ namespace DefaultNamespace
                         SkillUtil.SetParent(skill, parentId);
                 }
             }
-            else
+else
             {
                 SkillNodeData parent = SkillUtil.Find(parentId);
 
@@ -106,7 +106,6 @@ namespace DefaultNamespace
                     startingXP = parsedXP,
                     currentXP = parsedXP,
                     description = descriptionInput.text,
-                    // Neue Knoten erscheinen ueber ihrem Eltern-Skill
                     posX = parent != null ? parent.posX + UnityEngine.Random.Range(-160f, 160f)
                                           : UnityEngine.Random.Range(-200f, 200f),
                     posY = parent != null ? parent.posY + 220f
@@ -116,9 +115,41 @@ namespace DefaultNamespace
                 DataManager.Instance.CurrentData.skills.Add(newSkill);
                 SkillUtil.SetParent(newSkill, parentId);
 
-                SkillNodeData child = SkillUtil.Find(SkillUtil.ResolveId(childSkillInput.text));
-                if (child != null && !SkillUtil.WouldCreateCycle(child.id, newSkill.id))
-                    SkillUtil.SetParent(child, newSkill.id);
+                // NEU: Alle eingetragenen Child-Skills verarbeiten (auch kommagetrennt)
+                if (!string.IsNullOrWhiteSpace(childSkillInput.text))
+                {
+                    string[] childNames = childSkillInput.text.Split(',');
+                    foreach (string rawName in childNames)
+                    {
+                        string cleanName = rawName.Trim();
+                        if (string.IsNullOrEmpty(cleanName)) continue;
+
+                        // 1. Prüfen, ob ein Skill mit diesem Namen schon existiert
+                        SkillNodeData existingChild = SkillUtil.Find(SkillUtil.ResolveId(cleanName));
+
+                        if (existingChild != null)
+                        {
+                            // Existierenden Skill unter den neuen Skill hängen
+                            if (!SkillUtil.WouldCreateCycle(existingChild.id, newSkill.id))
+                                SkillUtil.SetParent(existingChild, newSkill.id);
+                        }
+                        else
+                        {
+                            // 2. Neu eingetippten Child-Skill frisch anlegen und verknüpfen!
+                            SkillNodeData createdChild = new SkillNodeData()
+                            {
+                                id = "skill_" + Guid.NewGuid().ToString("N").Substring(0, 8),
+                                name = cleanName,
+                                startingXP = 0,
+                                currentXP = 0,
+                                description = "",
+                            };
+
+                            DataManager.Instance.CurrentData.skills.Add(createdChild);
+                            SkillUtil.SetParent(createdChild, newSkill.id);
+                        }
+                    }
+                }
             }
 
             DataManager.Instance.SaveData();
